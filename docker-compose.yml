@@ -1,6 +1,6 @@
 services:
   fdb-ui:
-    image: ghcr.io/lolo1580/f-ck_data_brokers_ui:${FDB_UI_TAG:-latest}
+    image: ${FDB_UI_IMAGE:-ghcr.io/lolo1580/f-ck_data_brokers_ui:${FDB_UI_TAG:-latest}}
     container_name: fdb-ui
 
     # The Flask app listens on 0.0.0.0:8080 inside its isolated container
