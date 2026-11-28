@@ -503,7 +503,7 @@ class StaticCase(unittest.TestCase):
             "process.stdout.write(i.translate('Tableau de bord')+'|'+i.translate('Suppression déclarée'));"
         )
         result = subprocess.run(
-            ['node', '--experimental-default-type=module', '--input-type=module', '-e', script],
+            ['node', '--input-type=module', '-e', script],
             cwd=Path(fdb_ui.__file__).resolve().parent,
             capture_output=True, text=True, timeout=30,
         )
@@ -513,12 +513,15 @@ class StaticCase(unittest.TestCase):
     @unittest.skipUnless(shutil.which('node'), 'node is not installed; optional frontend syntax check skipped')
     def test_frontend_modules_parse_as_es_modules(self):
         root = Path(fdb_ui.__file__).resolve().parent / 'ui' / 'static' / 'js'
-        for path in sorted(root.glob('*.js')):
-            result = subprocess.run(
-                ['node', '--experimental-default-type=module', '--check', str(path)],
-                capture_output=True, text=True, timeout=30,
-            )
-            self.assertEqual(result.returncode, 0, path.name + ': ' + (result.stderr or result.stdout))
+        with tempfile.TemporaryDirectory() as folder:
+            for path in sorted(root.glob('*.js')):
+                target = Path(folder) / (path.stem + '.mjs')
+                shutil.copyfile(path, target)
+                result = subprocess.run(
+                    ['node', '--check', str(target)],
+                    capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, path.name + ': ' + (result.stderr or result.stdout))
 
     def test_frontend_uses_no_html_injection_or_external_assets(self):
         root = Path(fdb_ui.__file__).resolve().parent / 'ui'
