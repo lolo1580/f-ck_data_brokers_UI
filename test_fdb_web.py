@@ -1,0 +1,310 @@
+"""Tests for the Flask UI transport.
+
+Run with: python -m unittest -v test_fdb_web
+Requires Flask/Waitress/APScheduler from requirements.txt.
+"""
+import json
+import os
+import tempfile
+import time
+import unittest
+import logging
+import contextlib
+import io
+import stat
+import threading
+from pathlib import Path
+
+import fuck_data_brokers as fdb
+from fdb_web.app import create_app
+from fdb_web.config import WebConfig
+from fdb_web.scheduler import RoutineScheduler
+
+
+class FlaskCase(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        os.environ['FDB_HOME'] = self.folder.name
+        self.addCleanup(lambda: os.environ.pop('FDB_HOME', None))
+        os.environ['FDB_UI_AUTO_INTERVAL'] = '0'
+        self.addCleanup(lambda: os.environ.pop('FDB_UI_AUTO_INTERVAL', None))
+        for key in ('FDB_SMTP_HOST', 'FDB_SMTP_PORT', 'FDB_SMTP_USER', 'FDB_SMTP_PASS', 'FDB_IMAP_HOST'):
+            os.environ.pop(key, None)
+            self.addCleanup(lambda key=key: os.environ.pop(key, None))
+        self.config = WebConfig(
+            host='127.0.0.1', port=8080, public_url='http://127.0.0.1:8080/',
+            token='test-token', allow_scheduler=False,
+        )
+        self.app = create_app(self.config)
+        self.app.testing = True
+        self.client = self.app.test_client()
+        self.base = 'http://127.0.0.1:8080'
+
+    def request(self, method, path, body=None, token=True, headers=None):
+        h = {'X-FDB-Token': self.config.token} if token else {}
+        h.update(headers or {})
+        kwargs = {'headers': h, 'base_url': self.base}
+        if body is not None:
+            kwargs['json'] = body
+        response = self.client.open(path, method=method, **kwargs)
+        data = response.get_data()
+        status = response.status_code
+        response.close()
+        return status, data
+
+    def test_health_index_token_and_headers(self):
+        status, data = self.request('GET', '/api/health', token=False)
+        self.assertEqual(status, 200)
+        self.assertIn(b'"ok":true', data)
+        status, data = self.request('GET', '/', token=False)
+        self.assertEqual(status, 200)
+        self.assertIn(b'/static/js/app.js', data)
+        self.assertEqual(self.request('GET', '/api/meta', token=False)[0], 401)
+        self.assertEqual(self.request('GET', '/api/meta')[0], 200)
+        status, data = self.request('GET', '/api/meta')
+        self.assertIn(b'"scheduler"', data)
+        self.assertEqual(self.request('GET', '/static/js/i18n.js', token=False)[0], 200)
+
+    def test_non_ascii_token_is_rejected_without_a_crash(self):
+        config = WebConfig(host='127.0.0.1', port=8080, public_url='http://127.0.0.1:8080/',
+                           token='cl\u00e9', allow_scheduler=False)
+        client = create_app(config).test_client()
+        response = client.get('/api/meta', headers={'X-FDB-Token': 'cl\u00e9'}, base_url=self.base)
+        self.assertEqual(response.status_code, 401)
+        response.close()
+
+    def test_host_and_origin_are_checked(self):
+        self.assertEqual(self.request('GET', '/api/meta', headers={'Host': 'evil.example'})[0], 421)
+        self.assertEqual(self.request('POST', '/api/replies/classify', {'text': 'x'}, headers={'Origin': 'http://evil.example'})[0], 403)
+
+    def test_mail_settings_are_saved_from_the_ui(self):
+        status, data = self.request('GET', '/api/settings/mail')
+        self.assertEqual(status, 200, data)
+        view = json.loads(data)
+        self.assertEqual(view['sources']['smtp_host'], 'none')
+        status, data = self.request('PUT', '/api/settings/mail', {
+            'smtp_host': 'smtp.example.org', 'smtp_port': '2525',
+            'smtp_user': 'me@example.org', 'imap_host': 'imap.example.org',
+        })
+        self.assertEqual(status, 200, data)
+        saved = Path(self.folder.name) / 'mail.json'
+        payload = json.loads(saved.read_text(encoding='utf-8'))
+        self.assertEqual(payload['smtp_host'], 'smtp.example.org')
+        self.assertEqual(payload['smtp_port'], 2525)
+        self.assertNotIn('password', json.dumps(payload).lower())
+        self.assertEqual(stat.S_IMODE(saved.stat().st_mode), 0o600)
+        self.assertEqual(fdb.smtp_host({'email': 'x@example.org'}), 'smtp.example.org')
+        self.assertEqual(fdb.smtp_port(), 2525)
+        self.assertEqual(fdb.imap_host({'email': 'x@example.org'}), 'imap.example.org')
+        status, data = self.request('GET', '/api/inbox')
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(data)['imap']['user'], 'me@example.org')
+        self.assertEqual(self.request('PUT', '/api/settings/mail', {'smtp_host': 'bad host'})[0], 400)
+        self.assertEqual(self.request('PUT', '/api/settings/mail', {'smtp_port': '70000'})[0], 400)
+        partial = self.request('PUT', '/api/settings/mail', {'smtp_port': '587'})
+        self.assertEqual(partial[0], 200)
+        merged = json.loads(saved.read_text(encoding='utf-8'))
+        self.assertEqual(merged['smtp_host'], 'smtp.example.org')
+        self.assertEqual(merged['smtp_port'], 587)
+        status, data = self.request('PUT', '/api/settings/mail', {'reset': True})
+        self.assertEqual(status, 200, data)
+        self.assertFalse(saved.exists())
+        self.assertEqual(json.loads(data)['sources']['smtp_host'], 'none')
+
+    def test_corrupt_mail_json_is_ignored(self):
+        (Path(self.folder.name) / 'mail.json').write_text('{not json', encoding='utf-8')
+        status, data = self.request('GET', '/api/settings/mail')
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(data)['sources']['smtp_host'], 'none')
+        status, data = self.request('PUT', '/api/settings/mail', {'smtp_host': 'smtp.example.net'})
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(data)['effective']['smtp_host'], 'smtp.example.net')
+
+    def test_mail_settings_file_wins_over_the_environment(self):
+        os.environ['FDB_SMTP_HOST'] = 'smtp.env.example'
+        self.addCleanup(lambda: os.environ.pop('FDB_SMTP_HOST', None))
+        status, data = self.request('GET', '/api/settings/mail')
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(data)['sources']['smtp_host'], 'environment')
+        status, data = self.request('PUT', '/api/settings/mail', {'smtp_host': 'smtp.file.example'})
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(data)['effective']['smtp_host'], 'smtp.file.example')
+        self.assertEqual(json.loads(data)['sources']['smtp_host'], 'file')
+
+    def test_profile_import_generate_and_nldp(self):
+        status, _ = self.request('POST', '/api/brokers/import', {'mode': 'bundled'})
+        self.assertEqual(status, 200)
+        status, data = self.request('PUT', '/api/profile', {
+            'name': 'Avery Exampleton', 'email': 'avery@example.com',
+            'city': 'Geneva', 'region': 'GE', 'country': 'Switzerland',
+            'place': 'switzerland',
+        })
+        self.assertEqual(status, 200, data)
+        self.assertEqual(json.loads(data)['profile']['law'], 'nldp')
+        status, data = self.request('POST', '/api/requests/generate', {'limit': 1, 'match': '01Advertising'})
+        self.assertEqual(status, 200, data)
+        ref = json.loads(data)['letters'][0]['ref']
+        status, data = self.request('GET', '/api/requests/' + ref)
+        self.assertEqual(status, 200)
+        request = json.loads(data)
+        self.assertEqual(request['law'], 'nldp')
+        self.assertIn('FADP/nLPD', request['body'])
+        self.assertIn('FDPIC', request['regulator']['label'])
+        self.assertEqual(self.request('GET', '/api/dashboard')[0], 200)
+        self.assertEqual(self.request('GET', '/api/inbox')[0], 200)
+        self.assertEqual(self.request('POST', '/api/state/backup', {})[0], 200)
+
+    def test_read_only_allows_classification_and_rejects_mutations(self):
+        cfg = WebConfig(host='127.0.0.1', port=8080, public_url='http://127.0.0.1:8080/',
+                        token='read-token', read_only=True, allow_scheduler=False)
+        app = create_app(cfg)
+        app.testing = True
+        client = app.test_client()
+        base = 'http://127.0.0.1:8080'
+        headers = {'X-FDB-Token': cfg.token}
+        self.assertEqual(client.post('/api/replies/classify', base_url=base, headers=headers, json={'text': 'hello'}).status_code, 200)
+        self.assertEqual(client.put('/api/profile', base_url=base, headers=headers, json={}).status_code, 403)
+
+    def test_cli_state_is_read_by_flask(self):
+        state = fdb.load()
+        fdb.set_profile(state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', 'california')
+        fdb.add_broker(state, 'CLI Broker', 'privacy@cli.example.com')
+        made = fdb.prepare(state, 1)
+        fdb.save(state)
+        status, data = self.request('GET', '/api/requests/' + made[0]['ref'])
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(data)['state'], 'draft')
+
+
+class SchedulerCase(unittest.TestCase):
+    def test_internal_scheduler_runs_the_routine_without_sending(self):
+        class FakeService:
+            def __init__(self):
+                self.calls = []
+
+            def routine(self, data):
+                self.calls.append(data)
+                return {'new_brokers': 1, 'letters_written': 2, 'forms_waiting': 0,
+                        'reminders_written': 0, 'complaints_ready': 0, 'waiting_to_send': 2}
+
+        service = FakeService()
+        logger = logging.getLogger('fdb_web_test_scheduler')
+        logger.addHandler(logging.NullHandler())
+        scheduler = RoutineScheduler(service, 60, 7, 0, logger, timezone='UTC')
+        scheduler.start()
+        deadline = time.time() + 2
+        while not service.calls and time.time() < deadline:
+            time.sleep(0.02)
+        scheduler.stop()
+        self.assertEqual(service.calls, [{'limit': 7}])
+        self.assertEqual(scheduler.last_result['letters_written'], 2)
+        self.assertEqual(scheduler.info()['interval_seconds'], 60)
+
+
+class TokenPersistenceCase(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.home = Path(self.folder.name)
+        self.previous = {key: os.environ.get(key) for key in
+                         ('FDB_HOME', 'FDB_UI_TOKEN', 'FDB_UI_TOKEN_FILE')}
+        for key in self.previous:
+            os.environ.pop(key, None)
+        os.environ['FDB_HOME'] = str(self.home)
+        self.addCleanup(self.restore)
+
+    def restore(self):
+        for key, value in self.previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+    def test_token_is_created_once_and_reused(self):
+        first = WebConfig(host='127.0.0.1', port=8080, allow_scheduler=False)
+        path = self.home / 'ui_token'
+        self.assertEqual(first.token_source, 'file')
+        self.assertTrue(path.is_file())
+        self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+        second = WebConfig(host='127.0.0.1', port=8080, allow_scheduler=False)
+        self.assertEqual(second.token, first.token)
+        self.assertEqual(second.token_source, 'file')
+
+    def test_environment_token_wins_and_is_not_written(self):
+        os.environ['FDB_UI_TOKEN'] = 'fixed-token-for-tests'
+        config = WebConfig(host='127.0.0.1', port=8080, allow_scheduler=False)
+        self.assertEqual(config.token, 'fixed-token-for-tests')
+        self.assertEqual(config.token_source, 'environment')
+        self.assertFalse((self.home / 'ui_token').exists())
+
+    def test_undecodable_token_file_is_replaced(self):
+        path = self.home / 'ui_token'
+        path.write_bytes(b'\xff\xfe\x00broken')
+        config = WebConfig(host='127.0.0.1', port=8080, allow_scheduler=False)
+        self.assertEqual(config.token_source, 'file')
+        self.assertTrue(path.read_text(encoding='utf-8').strip())
+
+    def test_invalid_token_file_is_replaced(self):
+        path = self.home / 'ui_token'
+        path.write_text('not a token!\n', encoding='utf-8')
+        config = WebConfig(host='127.0.0.1', port=8080, allow_scheduler=False)
+        self.assertNotEqual(config.token, 'not a token!')
+        self.assertEqual(config.token_source, 'file')
+        self.assertEqual(path.read_text(encoding='utf-8').strip(), config.token)
+
+    def test_print_token_is_stable_across_calls(self):
+        from fdb_web.__main__ import main
+
+        def printed():
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = main(['--print-token', '--home', str(self.home),
+                             '--public-url', 'http://127.0.0.1:8080/'])
+            return code, output.getvalue().strip()
+
+        first_code, first = printed()
+        second_code, second = printed()
+        self.assertEqual((first_code, second_code), (0, 0))
+        self.assertTrue(first.startswith('http://127.0.0.1:8080/#t='))
+        self.assertEqual(first, second)
+
+
+class StateLockCase(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        previous = os.environ.get('FDB_HOME')
+        os.environ['FDB_HOME'] = self.folder.name
+
+        def restore():
+            if previous is None:
+                os.environ.pop('FDB_HOME', None)
+            else:
+                os.environ['FDB_HOME'] = previous
+
+        self.addCleanup(restore)
+
+    def test_lock_is_reentrant(self):
+        with fdb.state_lock():
+            with fdb.state_lock():
+                self.assertTrue(Path(self.folder.name, 'outbox', '.state.lock').exists())
+
+    def test_lock_serialises_threads(self):
+        order = []
+
+        def worker():
+            with fdb.state_lock():
+                order.append('worker')
+
+        with fdb.state_lock():
+            thread = threading.Thread(target=worker)
+            thread.start()
+            time.sleep(0.2)
+            self.assertEqual(order, [])
+        thread.join(2)
+        self.assertEqual(order, ['worker'])
+
+
+if __name__ == '__main__':
+    unittest.main()

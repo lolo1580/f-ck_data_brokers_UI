@@ -1,0 +1,81 @@
+services:
+  fdb-ui:
+    image: ghcr.io/lolo1580/f-ck_data_brokers_ui:${FDB_UI_TAG:-latest}
+    container_name: fdb-ui
+
+    # The Flask app listens on 0.0.0.0:8080 inside its isolated container
+    # network. By default the published port is restricted to host loopback.
+    ports:
+      - "${FDB_UI_BIND_IP:-127.0.0.1}:${FDB_UI_PORT:-8080}:8080"
+
+    volumes:
+      - fdb-data:/app/data
+
+    environment:
+      - FDB_HOME=/app/data
+      - FDB_UI_LOG=/app/data/logs/ui.log
+      - FDB_UI_PUBLIC_URL=${FDB_UI_PUBLIC_URL:-}
+      - FDB_UI_PORT=${FDB_UI_PORT:-8080}
+      - FDB_UI_ALLOWED_HOSTS=${FDB_UI_ALLOWED_HOSTS:-}
+      - FDB_UI_TOKEN
+      - FDB_UI_TOKEN_FILE=${FDB_UI_TOKEN_FILE:-}
+      - FDB_UI_AUTO_INTERVAL=${FDB_UI_AUTO_INTERVAL:-604800}
+      - FDB_UI_AUTO_LIMIT=${FDB_UI_AUTO_LIMIT:-20}
+      - FDB_UI_AUTO_INITIAL_DELAY=${FDB_UI_AUTO_INITIAL_DELAY:-60}
+      - FDB_SMTP_HOST=${FDB_SMTP_HOST:-}
+      - FDB_SMTP_PORT=${FDB_SMTP_PORT:-587}
+      - FDB_SMTP_USER=${FDB_SMTP_USER:-}
+      - FDB_SMTP_PASS
+      - FDB_IMAP_HOST=${FDB_IMAP_HOST:-}
+      - TZ=${TZ:-UTC}
+
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    init: true
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # MCP server over stdio, sharing the same volume and state.json as the UI.
+  # Start it on demand, never with `docker compose up`:
+  #   docker compose run --rm -T fdb-mcp
+  fdb-mcp:
+    image: ghcr.io/lolo1580/f-ck_data_brokers_ui:${FDB_UI_TAG:-latest}
+    profiles: ["mcp"]
+    command: ["fuck_data_brokers.py", "mcp"]
+    stdin_open: true
+    tty: false
+    volumes:
+      - fdb-data:/app/data
+    environment:
+      - FDB_HOME=/app/data
+      - FDB_SMTP_HOST=${FDB_SMTP_HOST:-}
+      - FDB_SMTP_PORT=${FDB_SMTP_PORT:-587}
+      - FDB_SMTP_USER=${FDB_SMTP_USER:-}
+      - FDB_SMTP_PASS
+      - FDB_IMAP_HOST=${FDB_IMAP_HOST:-}
+      - TZ=${TZ:-UTC}
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    init: true
+    stop_grace_period: 10s
+    restart: "no"
+
+volumes:
+  fdb-data:

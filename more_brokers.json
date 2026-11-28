@@ -1,0 +1,560 @@
+{
+ "about": "Data brokers that are on no official registry. Each entry needs a name, a privacy email or a privacy page, and a link to evidence that the company sells, rents or shares personal information. Every address here was read on the company's own pages on the date in \"checked\". A company that holds people of one place only lists it in \"only\" (the place names this tool uses, such as \"eu\"), and nobody living elsewhere is made to write to it. Entries are reviewed before they are merged. \"looked_at\" names companies that were checked and not added, with the reason, so nobody checks them twice.",
+ "brokers": [
+  {
+   "name": "Acxiom Deutschland GmbH",
+   "website": "https://www.acxiom.de",
+   "rights_url": "https://www.acxiom.de/datenschutzanfragen/",
+   "evidence": "https://www.acxiom.de/datenschutz/datenschutzinformationen-fuer-verbraucher-und-firmendatenbank/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Acxiom Limited",
+   "email": "ukconsumerservices@acxiom.com",
+   "website": "https://www.acxiom.co.uk",
+   "evidence": "https://www.acxiom.co.uk/privacy/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Addressvitt S.r.l.",
+   "email": "dpo@addressvitt.com",
+   "website": "https://www.addressvitt.it",
+   "evidence": "https://www.addressvitt.it/servizi/data-intelligence/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "AffilyAds B.V. (UK Freebies)",
+   "email": "dpo@affilyads.com",
+   "website": "https://affilyads.com",
+   "evidence": "https://affilyads.com/privacy-policy/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Aura Media Group Limited (YourOffers)",
+   "email": "compliance@auramediagroup.co.uk",
+   "website": "https://www.auramediagroup.co.uk",
+   "evidence": "https://www.auramediagroup.co.uk/privacy-policy.html",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "AVANCI",
+   "email": "dpo@avanci.fr",
+   "website": "https://www.avanci.fr",
+   "evidence": "https://www.avanci.fr/expertises/data-activation/acquisition/calculette-btoc/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "AZ Direct GmbH",
+   "email": "datenschutz@az-direct.com",
+   "website": "https://www.az-direct.com/site/",
+   "rights_url": "https://www.az-direct.com/site/ib/",
+   "evidence": "https://www.az-direct.com/site/multichannel-marketing-produkte/postalische-werbung",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "AZ Direct Österreich GmbH",
+   "email": "datenschutz@bertelsmann.at",
+   "website": "https://at.az-direct.com",
+   "rights_url": "https://at.az-direct.com/links/datenschutz-adressverlag",
+   "evidence": "https://at.az-direct.com/links/datenschutz-adressverlag",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Blue Volt Marketing Ltd (UK Best Offers)",
+   "website": "https://ukbestoffers.co.uk",
+   "rights_url": "https://ukbestoffers.co.uk/unsubscribe.php",
+   "evidence": "https://ukbestoffers.co.uk/privacy.php",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "bpost SA",
+   "website": "https://www.bpost.be",
+   "rights_url": "https://www.bpost.be/en/forms/personal_data/step1",
+   "evidence": "https://www.bpost.be/en/data-supply",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "CACI Limited",
+   "website": "https://www.caci.co.uk",
+   "rights_url": "https://www.caci.co.uk/data-privacy/privacy-policy/gdpr-suppression-form-address/",
+   "evidence": "https://www.caci.co.uk/data-privacy/privacy-policy/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Capaneo GmbH",
+   "email": "datenschutz@capaneo.de",
+   "website": "https://capaneo.de",
+   "evidence": "https://capaneo.de/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Choose Leads Limited",
+   "email": "compliance@chooseleads.co.uk",
+   "website": "https://www.chooseleads.co.uk",
+   "evidence": "https://www.chooseleads.co.uk/img/2025/03/privacy_policy.pdf",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Corpdata Ltd",
+   "email": "updates@corpdata.co.uk",
+   "website": "https://www.corpdata.co.uk",
+   "evidence": "https://www.corpdata.co.uk/terms-conditions",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Creditsafe (UK Trace)",
+   "email": "help@creditsafeuk.com",
+   "website": "https://www.creditsafe.com/gb/en.html",
+   "evidence": "https://www.creditsafe.com/gb/en/credit-risk/compliance/tracing-investigation.html",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Data Bubble Consultancy Limited",
+   "email": "info@databubble.co.uk",
+   "website": "https://databubble.co.uk",
+   "evidence": "https://databubble.co.uk/b2c-data/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Data HQ Limited",
+   "email": "legal@datahq.co.uk",
+   "website": "https://datahq.co.uk",
+   "evidence": "https://datahq.co.uk/ideas-library/blog/data-hq-marketing-lists-how-compliant-is-our-data",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Data Locator Group Ltd (Consumer Lifestyles, Surveys.co.uk)",
+   "email": "compliance@dlg.co.uk",
+   "website": "https://www.surveys.co.uk",
+   "evidence": "https://www.surveys.co.uk/docs/privacypolicy_surveys.pdf",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Data Mixx Limited (DML Connect)",
+   "email": "compliance@datamixx.co.uk",
+   "website": "https://dmlconnect.com",
+   "evidence": "https://dmlconnect.com/privacy-policy",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Data OD Ltd (Data on Demand)",
+   "email": "myinfo@dataondemand.co.uk",
+   "website": "https://dataondemand.co.uk",
+   "evidence": "https://dataondemand.co.uk/privacy-policy/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Databroker Ltd",
+   "email": "compliance@data-broker.co.uk",
+   "website": "https://www.data-broker.co.uk",
+   "evidence": "https://www.data-broker.co.uk/frequently-asked-questions/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Datacentric (ACCUMIN INTELLIGENCE, S.L.U.)",
+   "email": "privacidad.datacentric@accumin.com",
+   "website": "https://www.datacentric.es",
+   "evidence": "https://www.datacentric.es/bases-de-datos-telefonos-particulares/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "DBS Datamarketing Ltd",
+   "email": "complianceteam@dbsdata.co.uk",
+   "website": "https://dbsdata.co.uk",
+   "rights_url": "https://dbsdata.co.uk/remove-my-details/",
+   "evidence": "https://dbsdata.co.uk/trading-business-and-consumer-data/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Dun & Bradstreet (Denmark)",
+   "website": "https://www.dnb.com/da-dk/",
+   "rights_url": "https://www.dnb.com/da-dk/hvorfor-dnb/data-gennemsigtighed/privatpersoner.html",
+   "evidence": "https://www.dnb.com/da-dk/hvorfor-dnb/data-gennemsigtighed/privatpersoner.html",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Dun & Bradstreet Finland Oy",
+   "website": "https://www.dnb.com/fi-fi/",
+   "rights_url": "https://submit-irm.trustarc.eu/services/validation/ba81b98f-997d-4216-b4cc-d64cf261b082",
+   "evidence": "https://www.dnb.com/fi-fi/miksi-dnb/tietojen-lapinakyvyys/henkilotiedot/yhteystieto-ja-henkilomarkkinointirekisterin-tietosuojaseloste.html",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Ediscom S.p.A.",
+   "email": "responsabileprivacy@ediscom.com",
+   "website": "https://www.ediscom.it",
+   "evidence": "https://www.ediscom.it/privacy.htm",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Electric Marketing Ltd",
+   "email": "compliance@electricmarketing.co.uk",
+   "website": "https://www.electricmarketing.co.uk",
+   "evidence": "https://www.electricmarketing.co.uk/privacy",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Elenchi Telefonici S.r.l.",
+   "email": "privacy@elenchitelefonici.it",
+   "website": "https://www.indirizzi.it",
+   "evidence": "https://www.indirizzi.it/liste_b2c.asp",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Epsilon International UK Ltd (Abacus)",
+   "email": "nomail@epsilon.com",
+   "website": "https://legal.epsilon.com",
+   "rights_url": "https://legal.epsilon.com/abacus/consumer-data-deletion-requests",
+   "evidence": "https://legal.epsilon.com/abacus/services-privacy-policy",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "ESB Connect Limited (Opt-Me-In)",
+   "email": "data@esbconnect.com",
+   "website": "https://opt-me-in.com",
+   "evidence": "https://opt-me-in.com/privacy-policy/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Experian Limited (UK marketing services)",
+   "website": "https://www.experian.co.uk",
+   "rights_url": "https://www.experian.co.uk/privacy/consumer-information-portal/opt-out-options/",
+   "evidence": "https://www.experian.co.uk/privacy/consumer-information-portal/using-data/personal-data/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "First Locate UK Limited (Tracegenie)",
+   "website": "https://www.tracegenie.com",
+   "rights_url": "https://www.tracegenie.com/privacy.html",
+   "evidence": "https://www.tracegenie.com/privacy.html",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "GB Group plc (GBG)",
+   "email": "privacy.rights@gbg.com",
+   "website": "https://www.gbgplc.com",
+   "evidence": "https://www.gbgplc.com/legal-and-regulatory/products-and-services-privacy-policy-1/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Global Group TDA Germany GmbH",
+   "website": "https://www.global-group.de",
+   "rights_url": "https://www.global-group.de/de-weitere-betroffenenrechte",
+   "evidence": "https://www.global-group.de/multi-channel-zielgruppen-potentiale",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "IDAIA (EasyFichiers, Cartegie)",
+   "email": "dpo@idaia.group",
+   "website": "https://www.easyfichiers.com",
+   "evidence": "https://www.easyfichiers.com/fr/politique-de-donnees-personnelles",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "INFORMA D&B, S.A.U.",
+   "email": "dpo@informa.es",
+   "website": "https://www.informa.es",
+   "rights_url": "https://www.informa.es/textos-legales#privacidadbd",
+   "evidence": "https://www.informa.es/marketing-ventas/bases-de-datos-de-particulares",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "ITL",
+   "email": "rgpd@itl.fr",
+   "website": "https://www.itl.fr",
+   "evidence": "https://www.itl.fr/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Kinesso (UK services)",
+   "website": "https://kinesso.com",
+   "rights_url": "https://kinesso.com/privacy-rights-request-uk/",
+   "evidence": "https://kinesso.com/non-us-kinesso-services-privacy-notice/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "La Poste",
+   "website": "https://www.laposte.fr",
+   "rights_url": "https://aide.laposte.fr/mesdonneespersonnelles",
+   "evidence": "https://www.laposte.fr/professionnel/media-relationnel/solutions-ciblage",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Marketing Punch Ltd (OfferX, Active You)",
+   "email": "datacompliance@marketingpunch.co.uk",
+   "website": "https://www.activeyou.co.uk",
+   "evidence": "https://www.activeyou.co.uk/documents/privacy",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Marknadsinformation Analys MIA AB",
+   "email": "dininfo.se@dnb.com",
+   "website": "https://www.dnb.com/sv-se/",
+   "evidence": "https://www.dnb.com/sv-se/varfor-dnb/dataskydd/personuppgifter/personuppgifter-mia.html",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Mdeg Limited",
+   "email": "compliance@mdeg.co.uk",
+   "website": "https://mdeg.co.uk",
+   "evidence": "https://mdeg.co.uk/privacy-policy/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "MEDIAPOSTE",
+   "email": "exercicedesdroits@mediaposte.fr",
+   "website": "https://www.mediaposte.fr",
+   "evidence": "https://www.mediaposte.fr/expertises/data-location-de-donnees/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Omnis Data Limited",
+   "email": "dataprotection@omnisdata.co.uk",
+   "website": "https://omnisdata.co.uk",
+   "rights_url": "https://omnisdata.co.uk/remove-my-details/",
+   "evidence": "https://omnisdata.co.uk/privacy-cookies/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "People Trace UK Ltd",
+   "website": "https://www.peopletraceuk.com",
+   "rights_url": "https://www.peopletraceuk.com/RequestRecordRemoval.asp",
+   "evidence": "https://www.peopletraceuk.com/Privacy_Policy.asp",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "PMDSC Ltd",
+   "email": "compliance@pmdsc.co.uk",
+   "website": "https://pmdsc.co.uk",
+   "evidence": "https://pmdsc.co.uk/PMDSCPrivacyPolicy.pdf",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Sagacity Solutions Limited (My Data Choices)",
+   "website": "https://www.mydatachoices.co.uk",
+   "rights_url": "https://www.mydatachoices.co.uk/Suppress",
+   "evidence": "https://www.mydatachoices.co.uk/Privacy",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Seawave Media Ltd",
+   "email": "tulip@seawavemedia.com",
+   "website": "https://seawavemedia.com",
+   "evidence": "https://seawavemedia.com/services/data/uk-consumer-data/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Selectabase Limited",
+   "website": "https://www.selectabase.co.uk",
+   "rights_url": "https://www.selectabase.co.uk/data-protection/data-optout/",
+   "evidence": "https://www.selectabase.co.uk/privacy-policy/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Simunix Limited (ukphonebook.com)",
+   "website": "https://www.ukphonebook.com",
+   "rights_url": "https://www.ukphonebook.com/remove-me",
+   "evidence": "https://www.ukphonebook.com/help/our-data-sources",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Soluciones Nodo Norte, S.L.",
+   "email": "info@comprarbasesdedatos.com",
+   "website": "https://comprarbasesdedatos.com",
+   "evidence": "https://comprarbasesdedatos.com/bases-de-datos/comprar-bases-de-datos-de-particulares/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "TwentyCi Data Ltd",
+   "email": "dataprotection@twentyci.co.uk",
+   "website": "https://www.twentyci.co.uk",
+   "evidence": "https://www.twentyci.co.uk/data-privacy-policy/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Zecible (NOTE BLEUE SAS)",
+   "email": "confidentialite@notebleue.com",
+   "website": "https://www.zecible.fr",
+   "rights_url": "https://mydata.zecible.fr",
+   "evidence": "https://www.zecible.fr/actualites-zecible/faq-sur-les-fichiers-zecible",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Österreichische Post AG",
+   "email": "team-datenschutz@post.at",
+   "website": "https://www.post.at",
+   "rights_url": "https://www.post.at/datenschutz",
+   "evidence": "https://www.post.at/i/c/datenschutz-marketing",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-28"
+  }
+ ],
+ "looked_at": {
+  "HEROLD Business Data GmbH": "Read 2026-11-28. A phone directory; its privacy notice says changes and deletions of entries go through the telephone provider.",
+  "SAZ Services AG": "Read 2026-11-28. The address business is the Swiss company, outside the European Union.",
+  "CRIF GmbH": "Credit reporting, which this tool does not cover.",
+  "Nexiga GmbH": "Read 2026-11-28. Its own pages did not show named consumer data being passed on.",
+  "Black Tiger Belgium SA/NV": "Read 2026-11-28. Its own policy describes working on its customers' data and says it does not sell personal data."
+ }
+}

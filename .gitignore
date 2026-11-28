@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+update.txt
+message.txt
+
+.venv/
+.pytest_cache/
+.coverage
+.env
+mail.json
+ui_token
+state.json
+outbox/
+data/
+*.log
+.fuck_data_brokers/
