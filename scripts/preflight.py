@@ -21,6 +21,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 REQUIRED_FILES = [
     'fuck_data_brokers.py', 'fdb_ui_service.py',
     'fdb_web/app.py', 'fdb_web/api.py', 'fdb_web/config.py',
