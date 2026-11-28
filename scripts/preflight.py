@@ -32,7 +32,8 @@ REQUIRED_FILES = [
     'Dockerfile', 'docker-compose.yml', 'docker-compose.build.yml',
     'docker/entrypoint.sh', '.github/workflows/docker-publish.yml',
     'LICENSE', 'brokers.json', 'more_brokers.json', 'platforms.json', 'learned.json',
-    'docs/MCP.md', 'scripts/preflight.py',
+    'docs/MCP.md', 'scripts/preflight.py', 'CHANGELOG.md',
+    '.github/dependabot.yml',
 ]
 
 
@@ -260,12 +261,13 @@ def check_workflow(results):
     path = ROOT / '.github/workflows/docker-publish.yml'
     text = path.read_text(encoding='utf-8', errors='replace')
     expected = ['ghcr.io/lolo1580/f-ck_data_brokers_ui', 'linux/amd64', 'linux/arm64',
-                'docker/build-push-action', 'GITHUB_TOKEN', 'packages: write', 'type=gha']
+                'docker/build-push-action', 'GITHUB_TOKEN', 'packages: write', 'type=gha',
+                'id-token: write', 'cosign sign']
     missing = [token for token in expected if token not in text]
     if missing:
         results.fail('Workflow CI', 'motifs absents : ' + ', '.join(missing))
     else:
-        results.ok('Workflow CI', 'tests, GHCR, multi-arch, cache')
+        results.ok('Workflow CI', 'tests, GHCR, multi-arch, cache, signature')
 
 
 def check_tests(results):

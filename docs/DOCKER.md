@@ -191,6 +191,32 @@ Configuration d’un client MCP, exemple OpenCode V2 :
 
 Les détails et les 17 outils sont dans `docs/MCP.md`.
 
+## Épingler une version
+
+`latest` suit la branche par défaut. Pour une production stable, épinglez un tag
+ou, mieux, un digest :
+
+```bash
+FDB_UI_TAG=1.0.0 docker compose up -d
+```
+
+ou dans un fichier Compose de surcharge :
+
+```yaml
+services:
+  fdb-ui:
+    image: ghcr.io/lolo1580/f-ck_data_brokers_ui@sha256:<digest>
+```
+
+Le digest courant se lit avec :
+
+```bash
+docker buildx imagetools inspect ghcr.io/lolo1580/f-ck_data_brokers_ui:latest
+```
+
+Un digest épingle aussi l’architecture et empêche toute mise à jour
+automatique : il faut le changer à la main.
+
 ## Publication GHCR et CI
 
 Le workflow `.github/workflows/docker-publish.yml` exécute les tests sur chaque `push` et `pull_request`, puis publie l’image sur `ghcr.io/lolo1580/f-ck_data_brokers_ui` lors des pushs sur `main` et des tags `v*` :
