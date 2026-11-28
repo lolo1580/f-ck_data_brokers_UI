@@ -198,7 +198,7 @@ ou, mieux, un digest :
 
 ```bash
 FDB_UI_TAG=1.0.0 docker compose up -d
-FDB_UI_IMAGE=ghcr.io/lolo1580/f-ck_data_brokers_ui@sha256:8903aa56c1627b6dd49a1ba7f0766cd3fea59943cbfb5d1880573bf47289d89f \
+FDB_UI_IMAGE=ghcr.io/lolo1580/f-ck_data_brokers_ui@sha256:<digest> \
   docker compose up -d
 ```
 
@@ -210,8 +210,8 @@ docker buildx imagetools inspect ghcr.io/lolo1580/f-ck_data_brokers_ui:latest
 ```
 
 Un digest épingle aussi les architectures et empêche toute mise à jour
-automatique : il faut le changer à la main. L’image `latest` signée par la CI
-correspond au digest ci-dessus au moment de la rédaction.
+automatique : il faut le changer à la main. Chaque image publiée par la CI est
+signée keyless ; la commande de vérification est dans `docs/CI.md`.
 
 ## Publication GHCR et CI
 
