@@ -1,5 +1,9 @@
 # f*ck_data_brokers.py
 
+> **About this repository:** This is an independent self-hosted web UI and Docker wrapper for
+> [f*ck_data_brokers](https://databrokers.dev/). The upstream source is available on
+> [GitHub](https://github.com/gary23w/f-ck_data_brokers).
+
 "Today was funny: I was dealing with some scumbag data broker this morning, trying to get a
 good friend of mine's information deleted, and they WOULDN'T do it. No matter what I tried. I
 felt so ugh! I just wanted to reach through the screen and punch them in the face. Well, Mr.
